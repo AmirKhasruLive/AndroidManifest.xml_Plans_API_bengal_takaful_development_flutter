@@ -7,8 +7,6 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/info/presentation/pages/about_us_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 
-
-
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
@@ -17,11 +15,15 @@ class AppDrawer extends StatelessWidget {
         required IconData icon,
         required String title,
         VoidCallback? onTap,
-      })  {
+      }) {
+    final iconColor = Colors.green.shade900;
+
     return ListTile(
-      leading: Icon(icon, color: Colors.green.shade900),
+      leading: Icon(icon, color: iconColor),
       title: Text(title),
       onTap: onTap,
+      dense: true,
+      visualDensity: const VisualDensity(vertical: -1),
     );
   }
 
@@ -30,22 +32,26 @@ class AppDrawer extends StatelessWidget {
     final strings = context.watch<AppLanguage>().strings;
 
     return Drawer(
+      width: MediaQuery.of(context).size.width * 0.75,
       child: SafeArea(
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(16),
-              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 20,
+              ),
+              alignment: Alignment.centerLeft,
               child: Text(
                 strings["appName"]!,
-                textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-            const Divider(),
+
+            const Divider(height: 1),
 
             _item(
               context,
@@ -55,7 +61,9 @@ class AppDrawer extends StatelessWidget {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const SettingsPage()),
+                  MaterialPageRoute(
+                    builder: (_) => const SettingsPage(),
+                  ),
                 );
               },
             ),
@@ -68,27 +76,43 @@ class AppDrawer extends StatelessWidget {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const AboutUsPage()),
+                  MaterialPageRoute(
+                    builder: (_) => const AboutUsPage(),
+                  ),
                 );
               },
             ),
 
-            _item(context,
-                icon: Icons.grid_view, title: strings["plans"]!),
+            _item(
+              context,
+              icon: Icons.grid_view,
+              title: strings["plans"]!,
+              onTap: () => Navigator.pop(context),
+            ),
 
-            _item(context,
-                icon: Icons.calculate,
-                title: strings["premiumCalculator"]!),
+            _item(
+              context,
+              icon: Icons.calculate,
+              title: strings["premiumCalculator"]!,
+              onTap: () => Navigator.pop(context),
+            ),
 
-            _item(context,
-                icon: Icons.system_update,
-                title: strings["updateApp"]!),
+            _item(
+              context,
+              icon: Icons.system_update,
+              title: strings["updateApp"]!,
+              onTap: () => Navigator.pop(context),
+            ),
 
-            _item(context,
-                icon: Icons.feedback,
-                title: strings["feedback"]!),
+            _item(
+              context,
+              icon: Icons.feedback,
+              title: strings["feedback"]!,
+              onTap: () => Navigator.pop(context),
+            ),
 
             const Spacer(),
+            const Divider(height: 1),
 
             FutureBuilder<bool>(
               future: AuthService.isLoggedIn(),
@@ -98,23 +122,29 @@ class AppDrawer extends StatelessWidget {
                 return _item(
                   context,
                   icon: loggedIn ? Icons.logout : Icons.login,
-                  title:
-                  loggedIn ? strings["logout"]! : strings["login"]!,
+                  title: loggedIn
+                      ? strings["logout"]!
+                      : strings["login"]!,
                   onTap: () async {
                     Navigator.pop(context);
+
                     if (loggedIn) {
                       await AuthService.logout();
                     }
+
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
-                          builder: (_) => const LoginPage()),
-                          (_) =>false,
+                        builder: (_) => const LoginPage(),
+                      ),
+                          (_) => false,
                     );
                   },
                 );
               },
             ),
+
+            const SizedBox(height: 12),
           ],
         ),
       ),

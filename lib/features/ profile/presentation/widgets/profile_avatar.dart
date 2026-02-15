@@ -4,7 +4,6 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../data/profile_service.dart';
 
-
 class ProfileAvatar extends StatefulWidget {
   const ProfileAvatar({super.key});
 
@@ -14,6 +13,7 @@ class ProfileAvatar extends StatefulWidget {
 
 class _ProfileAvatarState extends State<ProfileAvatar> {
   File? _image;
+  final ImagePicker _picker = ImagePicker();
 
   @override
   void initState() {
@@ -23,21 +23,23 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
 
   Future<void> _loadImage() async {
     final img = await ProfileService.loadImage();
+    if (!mounted) return;
     if (img != null) {
       setState(() => _image = img);
     }
   }
 
   Future<void> _pick(ImageSource source) async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(
+    final picked = await _picker.pickImage(
       source: source,
-      imageQuality: 70,
+      imageQuality: 100,
     );
 
     if (picked != null) {
       final file = File(picked.path);
       await ProfileService.saveImage(file.path);
+
+      if (!mounted) return;
       setState(() => _image = file);
     }
   }
@@ -81,23 +83,39 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
       height: 110,
       child: Stack(
         children: [
-          CircleAvatar(
-            radius: 55,
-            backgroundColor: Colors.grey.shade300,
-            backgroundImage: _image != null ? FileImage(_image!) : null,
-            child: _image == null
-                ? const Icon(Icons.person, size: 55, color: Colors.white)
-                : null,
+          Positioned.fill(
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(60),
+                onTap: _showOptions,
+                child: CircleAvatar(
+                  radius: 55,
+                  backgroundColor: Colors.grey.shade300,
+                  backgroundImage:
+                  _image != null ? FileImage(_image!) : null,
+                  child: _image == null
+                      ? const Icon(
+                    Icons.person,
+                    size: 55,
+                    color: Colors.white,
+                  )
+                      : null,
+                ),
+              ),
+            ),
           ),
+
           Positioned(
-            bottom: 4,
-            right: 4,
-            child: GestureDetector(
-              onTap: _showOptions,
-              child: const CircleAvatar(
-                radius: 18,
-                backgroundColor: Colors.redAccent,
-                child: Icon(Icons.edit, size: 18, color: Colors.white),
+            bottom: 2,
+            right: 2,
+            child: CircleAvatar(
+              radius: 13,
+              backgroundColor: Colors.redAccent,
+              child: const Icon(
+                Icons.edit,
+                size: 10,
+                color: Colors.white,
               ),
             ),
           ),

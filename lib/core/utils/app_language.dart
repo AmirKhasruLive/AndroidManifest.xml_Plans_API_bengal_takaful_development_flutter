@@ -5,6 +5,7 @@ import '../l10n/bn.dart';
 class AppLanguage extends ChangeNotifier {
   bool isEnglish = true;
 
+
   Map<String, String> get strings =>
       isEnglish ? EnStrings.values : BnStrings.values;
 

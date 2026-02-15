@@ -1,11 +1,7 @@
-import 'package:bengal_insurance_login/core/utils/app_language.dart';
-import 'package:bengal_insurance_login/features/auth/data/auth_service.dart';
+import 'package:bengal_takaful_development_flutter/core/utils/app_language.dart';
+import 'package:bengal_takaful_development_flutter/features/auth/data/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-
-
-
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -38,6 +34,13 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   @override
+  void dispose() {
+    userCtrl.dispose();
+    passCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final s = context.watch<AppLanguage>().strings;
 
@@ -55,7 +58,6 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
             ),
             const SizedBox(height: 20),
-
             TextField(
               controller: passCtrl,
               obscureText: true,
@@ -65,7 +67,6 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
             ),
             const SizedBox(height: 30),
-
             ElevatedButton(
               onPressed: _register,
               style: ElevatedButton.styleFrom(

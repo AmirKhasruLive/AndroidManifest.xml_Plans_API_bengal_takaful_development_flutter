@@ -97,7 +97,7 @@ class _SettingsPageState extends State<SettingsPage> {
             child: ElevatedButton(
               onPressed: _logout,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
+                backgroundColor: Colors.green,
                 minimumSize: const Size(200, 48),
               ),
               child: Text(
