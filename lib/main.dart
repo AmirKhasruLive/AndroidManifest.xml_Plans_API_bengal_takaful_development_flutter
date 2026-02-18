@@ -6,6 +6,7 @@ import 'features/auth/data/auth_service.dart';
 import 'features/auth/presentation/pages/login_page.dart';
 import 'features/home/presentation/pages/main_shell.dart';
 import 'features/settings/data/language_service.dart';
+import 'features/plans/presentation/provider/plan_provider.dart';
 
 
 void main() async {
@@ -15,8 +16,15 @@ void main() async {
   bool isEnglish = await LanguageService.loadLang();
 
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => AppLanguage()..isEnglish = isEnglish,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AppLanguage()..isEnglish = isEnglish,
+        ),
+        ChangeNotifierProvider(
+          create: (_) => PlanProvider(),
+        ),
+      ],
       child: MyApp(isLoggedIn: loggedIN),
     ),
   );

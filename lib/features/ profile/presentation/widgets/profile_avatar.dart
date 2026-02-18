@@ -111,7 +111,7 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
             right: 2,
             child: CircleAvatar(
               radius: 13,
-              backgroundColor: Colors.redAccent,
+              backgroundColor: Colors.teal,
               child: const Icon(
                 Icons.edit,
                 size: 10,

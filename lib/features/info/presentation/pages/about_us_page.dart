@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/utils/app_language.dart';
 
-
 class AboutUsPage extends StatelessWidget {
   const AboutUsPage({super.key});
 
