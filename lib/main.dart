@@ -8,7 +8,6 @@ import 'features/home/presentation/pages/main_shell.dart';
 import 'features/settings/data/language_service.dart';
 import 'features/plans/presentation/provider/plan_provider.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
